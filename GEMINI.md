@@ -9,12 +9,15 @@
 - **Library:** React 19
 - **Styling:** Tailwind CSS 4
 - **Language:** TypeScript
-- **Authentication:** Firebase Auth (Client-side SDK)
+- **Authentication:** Firebase Auth (Client-side SDK) + Session Cookies (Server-side)
 
 ## Architecture & Conventions
 - **App Router:** Utilize Next.js App Router for layouts and routing.
 - **Server vs Client Components:** Use Server Components by default for better performance. Use `'use client'` only when interactivity or browser APIs are required.
-- **UI/UX:** Incorporate Material Design principles using Tailwind CSS. Focus on a modern, clean, and "musical" aesthetic.
+- **UI/UX (Shadcn/UI):** 
+    - Treat components in `src/components/ui` as **low-level primitives**. 
+    - Do not use them directly in high-level Pages if they involve custom logic or composition.
+    - **Composition Pattern:** Create "Wrapper" or "Feature" components (e.g., `WorkspaceSwitcher`, `LoginForm`) in `src/features/<feature>/components/` or `src/components/` (if generic) that compose these primitives.
 - **State Management:** Use React Context or specialized libraries (e.g., Zustand) if needed for complex global state.
 - **API Communication:** Use Fetch API to communicate with the NestJS Backend (`@backend`).
 

@@ -11,26 +11,46 @@ interface AuthContextType {
   isLoading: boolean;
   loginWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
+  refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+export const AuthProvider: React.FC<{ children: React.ReactNode; initialUser: User | null }> = ({ children, initialUser }) => {
+  // Initialize with server-provided state
+  const [user, setUser] = useState<User | null>(initialUser);
+  // If we have an initial state (null or User), we are not loading.
+  // We only set loading if we are performing an async action.
+  const [isLoading, setIsLoading] = useState(false);
+  
   const router = useRouter();
   const pathname = usePathname();
+
+  const fetchUserData = async () => {
+    try {
+      const dbUser = await userService.getUserProfile();
+      setUser(dbUser);
+    } catch (error) {
+      console.error("Fetch User Error:", error);
+      setUser(null);
+    }
+  };
 
   // 1. DATA SYNC EFFECT (Runs only once on mount)
   useEffect(() => {
     const unsubscribe = authService.onAuthStateChange(async (firebaseUser) => {
       try {
         if (firebaseUser) {
-          // Firebase logged in -> Get our DB profile
-          const dbUser = await userService.getUserProfile();
-          setUser(dbUser);
+          // Sync SDK state with Session Cookie
+          const token = await firebaseUser.getIdToken();
+          await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ idToken: token }),
+          });
+
+          await fetchUserData();
         } else {
-          // Firebase logged out
           setUser(null);
         }
       } catch (error) {
@@ -42,21 +62,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
 
     return () => unsubscribe();
-  }, []); // Empty dependency array = Run once
+  }, []);
 
   // 2. REDIRECT EFFECT (Runs on state/route changes)
   useEffect(() => {
-    // If user is logged in and tries to access login page -> Redirect to dashboard
     if (!isLoading && user && pathname === '/login') {
       router.replace('/');
     }
   }, [user, isLoading, pathname, router]);
 
+  const refreshUser = async () => {
+    setIsLoading(true);
+    await fetchUserData();
+    setIsLoading(false);
+  };
+
   const loginWithGoogle = async () => {
     try {
       setIsLoading(true);
       await authService.loginWithGoogle();
-      // Listener will handle the rest
     } catch (error) {
       console.error('Login failed:', error);
       setIsLoading(false);
@@ -67,19 +91,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       setIsLoading(true);
       await authService.logout();
-      // Redirect happens immediately for better UX
       router.push('/login');
     } catch (error) {
       console.error('Logout failed:', error);
     } finally {
-      // We manually set loading false in case redirect logic doesn't trigger fast enough
-      // though usually the page unmounts.
       setIsLoading(false); 
     }
   };
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, loginWithGoogle, logout }}>
+    <AuthContext.Provider value={{ user, isLoading, loginWithGoogle, logout, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

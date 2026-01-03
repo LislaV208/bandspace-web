@@ -11,13 +11,22 @@ import { auth } from "@/lib/firebase";
 // Instancja providera (prywatna dla modułu)
 const googleProvider = new GoogleAuthProvider();
 
-export const loginWithGoogle = async (): Promise<FirebaseUser> => {
+export const loginWithGoogle = async (): Promise<void> => {
   const result = await signInWithPopup(auth, googleProvider);
-  return result.user;
+  const token = await result.user.getIdToken();
+  
+  // Exchange ID Token for Session Cookie
+  await fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ idToken: token }),
+  });
 };
 
 export const logout = async (): Promise<void> => {
   await signOut(auth);
+  // Clear Session Cookie
+  await fetch("/api/auth/logout", { method: "POST" });
 };
 
 export const onAuthStateChange = (callback: (user: FirebaseUser | null) => void) => {

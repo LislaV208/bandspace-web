@@ -1,34 +1,21 @@
-'use client';
-
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Sidebar } from '@/components/layout/Sidebar';
-import { useAuth } from '@/context/AuthContext';
-import { useRouter } from 'next/navigation';
+import { getUserProfileServer } from '@/services/user.server';
+import { redirect } from 'next/navigation';
 
-export default function ProtectedLayout({
+export default async function ProtectedLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { user, isLoading } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!isLoading && !user) {
-      router.replace('/login');
-    }
-  }, [user, isLoading, router]);
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-[#020617] flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
+  const user = await getUserProfileServer();
 
   if (!user) {
-    return null; // Zostanie przekierowany przez useEffect
+    redirect('/login');
+  }
+
+  if (!user.memberships || user.memberships.length === 0) {
+    redirect('/welcome');
   }
 
   return (

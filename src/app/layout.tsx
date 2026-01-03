@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { AuthProvider } from "@/context/AuthContext";
+import { Providers } from "@/providers";
+import { getUserProfileServer } from "@/services/user.server";
+import { cookies } from "next/headers";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -13,17 +15,21 @@ export const metadata: Metadata = {
   description: "System operacyjny dla Twojego zespołu.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const user = await getUserProfileServer();
+  const cookieStore = await cookies();
+  const lastBandId = cookieStore.get('lastBandId')?.value;
+
   return (
-    <html lang="pl">
+    <html lang="pl" suppressHydrationWarning>
       <body className={`${inter.variable} antialiased min-h-screen bg-[#020617]`}>
-        <AuthProvider>
+        <Providers initialUser={user} initialBandId={lastBandId}>
           {children}
-        </AuthProvider>
+        </Providers>
       </body>
     </html>
   );

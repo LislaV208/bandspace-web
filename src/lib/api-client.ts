@@ -21,6 +21,7 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
   const config: RequestInit = {
     ...options,
     headers,
+    cache: 'no-store',
   };
 
   const response = await fetch(`${API_URL}${endpoint}`, config);
