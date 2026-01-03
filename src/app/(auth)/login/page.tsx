@@ -1,5 +1,5 @@
-import { LoginForm } from '@/features/auth/LoginForm';
+import { Login } from '@/features/auth/Login';
 
 export default function LoginPage() {
-  return <LoginForm />;
+  return <Login />;
 }
