@@ -22,7 +22,7 @@ export const Logo: React.FC<LogoProps> = ({ className, size = 'md' }) => {
       sizeClasses[size],
       className
     )}>
-      Band<span className="text-cyan-500">Space</span>
+      Band<span className="text-brand-500">Space</span>
     </h1>
   );
 };

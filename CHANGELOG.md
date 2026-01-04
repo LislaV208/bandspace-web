@@ -2,6 +2,30 @@
 
 Wszystkie istotne zmiany w projekcie będą dokumentowane w tym pliku.
 
+## [2026-01-04] - Band Management & UI Standardization
+
+### Dodano
+- **Invitations Feature:**
+    - Modal zaproszeń (`InviteMemberModal`) z "Invisible Mock" pattern dla płynnego UX.
+    - Automatyczne generowanie linku po otwarciu okna (bez zbędnych kliknięć).
+    - Obsługa kopiowania do schowka z wizualnym feedbackiem.
+    - Licznik użyć linku oraz dynamiczne odliczanie dni ważności.
+- **UI Architecture (Scaffold):**
+    - `AppPage`: Standaryzowany layout dla wszystkich podstron (Nagłówek + Akcje + Treść).
+    - `AppLoadingContent`: Inteligentny wrapper obsługujący ładowanie, błędy i płynne przejścia (fade-in) bez skoków layoutu.
+    - `AppDialog`: Generyczny wrapper na shadcn Dialog zapewniający spójność.
+- **Design System Update:**
+    - Wprowadzenie semantycznej palety kolorów `brand` (Blue de France `#1F75FE`) zamiast hardcodowania `cyan`.
+    - `AppFormButton` vs `AppActionButton`: Rozdzielenie przycisków na warianty formularzowe (duże) i akcji (kompaktowe).
+- **Features:**
+    - Nowy widok `BandManagement` (Lista członków zespołu).
+    - Karta członka (`MemberCard`) z odświeżonym designem.
+
+### Zmieniono
+- **Refaktoryzacja:** Pełna migracja wszystkich komponentów na nową paletę kolorów (`globals.css`).
+- **Clean Code:** Usunięcie logiki biznesowej z widoków na rzecz dedykowanych hooków (`useInviteMember`).
+- **Fix:** Naprawiono błąd `Hydration Mismatch` w `WorkspaceSwitcher` poprzez opóźnione renderowanie komponentów zależnych od ID.
+
 ## [2026-01-03] - Workspace Architecture & Server-Side Auth
 
 ### Dodano

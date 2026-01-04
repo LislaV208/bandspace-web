@@ -5,25 +5,24 @@ import { Button, ButtonProps } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 
-export interface AppButtonProps extends ButtonProps {
+export interface AppFormButtonProps extends ButtonProps {
   isLoading?: boolean;
 }
 
-export const AppButton = ({
+export const AppFormButton = ({
   children,
   isLoading,
   className,
   disabled,
-  type = "button",
+  type = "submit", // Default for forms
   ...props
-}: AppButtonProps) => {
+}: AppFormButtonProps) => {
   return (
     <Button
       type={type}
       className={cn(
-        "h-12 text-base font-bold transition-all",
-        // Default style for BandSpace if no variant is provided
-        !props.variant && "bg-cyan-700 hover:bg-cyan-600 text-white shadow-md",
+        "h-12 w-full text-base font-bold transition-all shadow-md", // Added w-full
+        !props.variant && "bg-brand-600 hover:bg-brand-500 text-white",
         className
       )}
       disabled={isLoading || disabled}

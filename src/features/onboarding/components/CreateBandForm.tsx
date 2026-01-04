@@ -1,6 +1,6 @@
 "use client";
 
-import { AppButton } from "@/components/AppButton";
+import { AppFormButton } from "@/components/AppFormButton";
 import { FormInput } from "@/components/FormInput";
 import { useAuth } from "@/context/AuthContext";
 import { createBand } from "@/services/band.service";
@@ -51,14 +51,12 @@ export const CreateBandForm: React.FC = () => {
           error={error || undefined}
         />
 
-        <AppButton
-          type="submit"
+        <AppFormButton
           isLoading={isLoading}
           disabled={!name.trim()}
-          className="w-full"
         >
           Kontynuuj
-        </AppButton>
+        </AppFormButton>
       </form>
     </div>
   );

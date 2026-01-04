@@ -6,22 +6,25 @@ interface RequestOptions extends RequestInit {
   headers?: Record<string, string>;
 }
 
-async function request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
+async function request<T>(
+  endpoint: string,
+  options: RequestOptions = {}
+): Promise<T> {
   const token = await getToken();
-  
+
   const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
     ...options.headers,
   };
 
   if (token) {
-    headers['Authorization'] = `Bearer ${token}`;
+    headers["Authorization"] = `Bearer ${token}`;
   }
 
   const config: RequestInit = {
     ...options,
     headers,
-    cache: 'no-store',
+    cache: "no-store",
   };
 
   const response = await fetch(`${API_URL}${endpoint}`, config);
@@ -40,18 +43,30 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
 }
 
 export const api = {
-  get: <T>(endpoint: string, options?: RequestOptions) => 
-    request<T>(endpoint, { ...options, method: 'GET' }),
-    
-  post: <T>(endpoint: string, body: any, options?: RequestOptions) => 
-    request<T>(endpoint, { ...options, method: 'POST', body: JSON.stringify(body) }),
-    
-  patch: <T>(endpoint: string, body: any, options?: RequestOptions) => 
-    request<T>(endpoint, { ...options, method: 'PATCH', body: JSON.stringify(body) }),
-    
-  put: <T>(endpoint: string, body: any, options?: RequestOptions) => 
-    request<T>(endpoint, { ...options, method: 'PUT', body: JSON.stringify(body) }),
-    
-  delete: <T>(endpoint: string, options?: RequestOptions) => 
-    request<T>(endpoint, { ...options, method: 'DELETE' }),
+  get: <T>(endpoint: string, options?: RequestOptions) =>
+    request<T>(endpoint, { ...options, method: "GET" }),
+
+  post: <T>(endpoint: string, body: any, options?: RequestOptions) =>
+    request<T>(endpoint, {
+      ...options,
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
+  patch: <T>(endpoint: string, body: any, options?: RequestOptions) =>
+    request<T>(endpoint, {
+      ...options,
+      method: "PATCH",
+      body: JSON.stringify(body),
+    }),
+
+  put: <T>(endpoint: string, body: any, options?: RequestOptions) =>
+    request<T>(endpoint, {
+      ...options,
+      method: "PUT",
+      body: JSON.stringify(body),
+    }),
+
+  delete: <T>(endpoint: string, options?: RequestOptions) =>
+    request<T>(endpoint, { ...options, method: "DELETE" }),
 };

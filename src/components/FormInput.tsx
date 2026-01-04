@@ -30,7 +30,7 @@ export const FormInput: React.FC<FormInputProps> = ({
         className={cn(
           "flex h-12 w-full rounded-md border border-slate-700 bg-slate-950 px-4 py-2 text-base text-white transition-all outline-none",
           "placeholder:text-slate-500",
-          "focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50",
+          "focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50",
           "disabled:cursor-not-allowed disabled:opacity-50",
           "autofill:bg-slate-950 autofill:[-webkit-text-fill-color:white] [transition:background-color_5000s_ease-in-out_0s]",
           error && "border-red-500 focus:border-red-500 focus:ring-red-500/50",

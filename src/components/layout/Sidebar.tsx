@@ -37,7 +37,7 @@ export const Sidebar: React.FC = () => {
     { href: "/", label: "Pulpit", icon: <LayoutDashboard size={20} /> },
     { href: "/calendar", label: "Kalendarz", icon: <Calendar size={20} /> },
     { href: "/music", label: "Muzyka", icon: <Music size={20} /> },
-    { href: "/team", label: "Zespół", icon: <Users size={20} /> },
+    { href: "/band-management", label: "Zespół", icon: <Users size={20} /> },
     { href: "/files", label: "Pliki", icon: <Folder size={20} /> },
     { href: "/finance", label: "Finanse", icon: <DollarSign size={20} /> },
   ];
@@ -114,11 +114,11 @@ export const Sidebar: React.FC = () => {
                     className={clsx(
                       "w-full flex items-center gap-4 px-4 py-3 rounded-r-lg transition-all duration-200 group text-sm font-medium border-l-2",
                       isActive 
-                        ? "bg-white/5 border-cyan-400 text-white" 
+                        ? "bg-white/5 border-brand-400 text-white" 
                         : "text-slate-400 hover:text-white hover:bg-white/5 border-transparent"
                     )}
                   >
-                    <span className={clsx(isActive ? "text-cyan-400" : "text-slate-500 group-hover:text-slate-300")}>
+                    <span className={clsx(isActive ? "text-brand-400" : "text-slate-500 group-hover:text-slate-300")}>
                       {item.icon}
                     </span>
                     {item.label}
@@ -167,10 +167,10 @@ export const Sidebar: React.FC = () => {
                 <img
                   src={avatarUrl}
                   alt="Avatar"
-                  className="w-10 h-10 rounded-full border border-cyan-500/20"
+                  className="w-10 h-10 rounded-full border border-brand-500/20"
                 />
               ) : (
-                <div className="w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-xs font-bold text-cyan-400 shrink-0">
+                <div className="w-10 h-10 rounded-full bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-xs font-bold text-brand-400 shrink-0">
                   {getInitials(displayName)}
                 </div>
               )}
