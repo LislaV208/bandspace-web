@@ -1,31 +1,29 @@
 "use client";
 
-import React, { useState } from "react";
-import { AppPage } from "@/components/layout/AppPage";
-import { Music as MusicIcon, Plus } from "lucide-react";
-import { useBand } from "@/context/BandContext";
-import { useSongs } from "./hooks/useSongs";
-import { SongList } from "./components/SongList";
 import { AppActionButton } from "@/components/AppActionButton";
-import { CreateSongDialog } from "./components/CreateSongDialog";
-import { SongStatus } from "./types";
+import { AppPage } from "@/components/layout/AppPage";
 import { cn } from "@/lib/utils";
+import { Music as MusicIcon, Plus } from "lucide-react";
+import React, { useState } from "react";
+import { CreateSongDialog } from "./components/CreateSongDialog";
+import { SongList } from "./components/SongList";
+import { useSongsContext } from "./context/SongsContext";
+import { SongStatus } from "./types";
 
 export const Music: React.FC = () => {
-  const { currentBand } = useBand();
-  const { songs, isLoading, error, addSong, removeSong } = useSongs(currentBand?.id);
+  const { songs, isLoading, error, addSong } = useSongsContext();
   const [filter, setFilter] = useState<SongStatus | "ALL">("ALL");
 
-  const handleCreateSong = async (data: { 
-    title: string; 
-    status: SongStatus; 
-    bpm?: number; 
-    key?: string 
+  const handleCreateSong = async (data: {
+    title: string;
+    status: SongStatus;
+    bpm?: number;
+    key?: string;
   }) => {
     await addSong(data);
   };
 
-  const filteredSongs = songs.filter(song => 
+  const filteredSongs = songs.filter((song) =>
     filter === "ALL" ? true : song.status === filter
   );
 
@@ -39,17 +37,23 @@ export const Music: React.FC = () => {
             onClick={() => setFilter(f)}
             className={cn(
               "px-3 py-1.5 rounded-md text-xs font-medium transition-all",
-              filter === f 
-                ? "bg-slate-800 text-white shadow-sm" 
+              filter === f
+                ? "bg-slate-800 text-white shadow-sm"
                 : "text-slate-400 hover:text-slate-200"
             )}
           >
-            {f === "ALL" ? "Wszystkie" : f === "IN_PROGRESS" ? "W trakcie" : f === "READY" ? "Gotowy" : "Szkic"}
+            {f === "ALL"
+              ? "Wszystkie"
+              : f === "IN_PROGRESS"
+              ? "W trakcie"
+              : f === "READY"
+              ? "Gotowy"
+              : "Szkic"}
           </button>
         ))}
       </div>
 
-      <CreateSongDialog 
+      <CreateSongDialog
         trigger={
           <AppActionButton>
             <Plus size={18} />

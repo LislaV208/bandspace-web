@@ -2,6 +2,32 @@
 
 Wszystkie istotne zmiany w projekcie będą dokumentowane w tym pliku.
 
+## [2026-01-05] - Moduł Muzyka (Workspace & Wersjonowanie)
+
+### Dodano
+- **Song Workspace:**
+    - Nowy widok szczegółowy utworu (`/music/[id]`) z dynamicznym ładowaniem danych.
+    - Komponent `SongVersions`: Samodzielny moduł zarządzający historią plików audio z własnym hookiem `useSongVersions`.
+    - Komponent `SongComments`: Placeholder dla przyszłego systemu komunikacji zespołu.
+    - System Uploadu: Integracja z Cloudflare R2 (Presigned PUT URLs) – pliki audio trafiają bezpośrednio do chmury z obsługą paska postępu.
+- **State Management:**
+    - `SongsContext`: Globalny cache listy utworów w obrębie modułu, umożliwiający błyskawiczną nawigację ("Zero Flicker") z listy do szczegółów.
+    - `MusicPlayerContext`: System zarządzania odtwarzaniem audio dostępny w całym module Muzyka.
+- **Global Music Player:**
+    - Komponent `MusicPlayer` ("Sticky Player") zintegrowany z layoutem modułu.
+    - Obsługa Play/Pause z poziomu listy utworów oraz historii wersji.
+
+### Zmieniono
+- **UI Architecture:**
+    - Refaktoryzacja `AppPage`: Dodano obsługę dynamicznych nagłówków (`title` jako Node), przycisków powrotu (`backHref`) oraz metadanych (`meta`).
+    - Standaryzacja: Pełna migracja modułu Muzyka na komponenty systemowe (`AppActionButton`, `AppBadge`).
+    - Layout: Poprawiono wyrównanie nagłówków i strzałek powrotu dla spójności z prototypem.
+
+### Naprawiono
+- **Performance:** Wyeliminowano mignięcia "Ładowanie..." podczas przechodzenia z listy do utworu dzięki wstępnemu zasilaniu danymi z `SongsContext`.
+- **UX:** Kliknięcie w dowolne miejsce wiersza na liście utworów przenosi teraz do szczegółów (Stretched Link pattern).
+- **Linter:** Naprawiono liczne błędy typu `any`, nieużywane zmienne oraz błędy architektoniczne w renderowaniu komponentów.
+
 ## [2026-01-05] - Moduł Muzyka (Biblioteka Utworów)
 
 ### Dodano

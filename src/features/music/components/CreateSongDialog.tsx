@@ -1,14 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
 import { AppDialog } from "@/components/AppDialog";
-import { FormInput } from "@/components/FormInput";
 import { AppFormButton } from "@/components/AppFormButton";
+import { FormInput } from "@/components/FormInput";
+import React, { useState } from "react";
 import { SongStatus } from "../types";
 
 interface CreateSongDialogProps {
   trigger: React.ReactNode;
-  onSubmit: (data: { title: string; status: SongStatus; bpm?: number; key?: string }) => Promise<void>;
+  onSubmit: (data: {
+    title: string;
+    status: SongStatus;
+    bpm?: number;
+    key?: string;
+  }) => Promise<void>;
 }
 
 export const CreateSongDialog: React.FC<CreateSongDialogProps> = ({
@@ -28,11 +33,11 @@ export const CreateSongDialog: React.FC<CreateSongDialogProps> = ({
 
     try {
       setIsSubmitting(true);
-      await onSubmit({ 
-        title, 
-        status, 
-        bpm: bpm ? parseInt(bpm) : undefined, 
-        key: key || undefined 
+      await onSubmit({
+        title,
+        status,
+        bpm: bpm ? parseInt(bpm) : undefined,
+        key: key || undefined,
       });
       setTitle("");
       setBpm("");
@@ -89,18 +94,23 @@ export const CreateSongDialog: React.FC<CreateSongDialogProps> = ({
                 type="button"
                 onClick={() => setStatus(s)}
                 className={`py-2 rounded-lg border text-xs font-bold uppercase transition-all
-                  ${status === s 
-                    ? "bg-brand-500/20 border-brand-500 text-brand-400" 
-                    : "bg-slate-900 border-slate-800 text-slate-500 hover:bg-slate-800"
+                  ${
+                    status === s
+                      ? "bg-brand-500/20 border-brand-500 text-brand-400"
+                      : "bg-slate-900 border-slate-800 text-slate-500 hover:bg-slate-800"
                   }
                 `}
               >
-                {s === "SKETCH" ? "Szkic" : s === "IN_PROGRESS" ? "W trakcie" : "Gotowy"}
+                {s === "SKETCH"
+                  ? "Szkic"
+                  : s === "IN_PROGRESS"
+                  ? "W trakcie"
+                  : "Gotowy"}
               </button>
             ))}
           </div>
         </div>
-        
+
         <AppFormButton isLoading={isSubmitting} disabled={!title.trim()}>
           Stwórz utwór
         </AppFormButton>
