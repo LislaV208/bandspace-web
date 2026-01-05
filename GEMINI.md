@@ -73,7 +73,8 @@ To maintain separation of concerns and testability, we follow a pattern similar 
     - **`src/components/`**: **SHARED UI** atoms/molecules (Buttons, Inputs, Modal) agnostic to business logic.
     - **`src/lib/`**: Global configuration, utility functions, and providers.
 6.  **Testing:** Plan for Playwright (E2E) and Vitest (Unit) as the project grows.
-7.  **Documentation:** Keep this file updated with frontend-specific architectural decisions.
+7.  **Self-contained Dialogs:** Dialog components (modals) should manage their own internal state (open/close). They should receive a `trigger` prop (the element that opens them) and handle the form logic/submission internally. This improves reusability and keeps parent components clean.
+8.  **Documentation:** Keep this file updated with frontend-specific architectural decisions.
 
 ## 🔗 References
 - **Global Context:** `../GEMINI.md`

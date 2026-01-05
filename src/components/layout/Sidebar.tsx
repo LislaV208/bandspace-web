@@ -4,7 +4,7 @@ import { Logo } from "@/components/Logo";
 import { useAuth } from "@/context/AuthContext";
 import { WorkspaceSwitcher } from "@/features/workspace/components/WorkspaceSwitcher";
 import { clsx } from "clsx";
-import { LayoutDashboard, LogOut, Menu, Users, X } from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, Users, X, Music } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useRef, useState } from "react";
@@ -25,7 +25,7 @@ export const Sidebar: React.FC = () => {
   const menuItems = [
     { href: "/", label: "Pulpit", icon: <LayoutDashboard size={20} /> },
     // { href: "/calendar", label: "Kalendarz", icon: <Calendar size={20} /> },
-    // { href: "/music", label: "Muzyka", icon: <Music size={20} /> },
+    { href: "/music", label: "Muzyka", icon: <Music size={20} /> },
     { href: "/band-management", label: "Zespół", icon: <Users size={20} /> },
     // { href: "/files", label: "Pliki", icon: <Folder size={20} /> },
     // { href: "/finance", label: "Finanse", icon: <DollarSign size={20} /> },

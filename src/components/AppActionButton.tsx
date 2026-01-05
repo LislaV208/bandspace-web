@@ -15,14 +15,16 @@ export const AppActionButton = ({
   className,
   disabled,
   type = "button", // Default for actions
+  variant,
   ...props
 }: AppActionButtonProps) => {
   return (
     <Button
       type={type}
+      variant={variant}
       className={cn(
-        "h-10 px-4 text-sm font-medium transition-all shadow-sm", // Compact size
-        !props.variant && "bg-brand-600 hover:bg-brand-500 text-white shadow-brand-900/20", // Slightly lighter/smaller shadow
+        "font-medium transition-all shadow-sm cursor-pointer", 
+        !variant && "bg-brand-600 hover:bg-brand-500 text-white shadow-brand-900/20", 
         className
       )}
       disabled={isLoading || disabled}

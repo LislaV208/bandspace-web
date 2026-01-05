@@ -2,6 +2,28 @@
 
 Wszystkie istotne zmiany w projekcie będą dokumentowane w tym pliku.
 
+## [2026-01-05] - Moduł Muzyka (Biblioteka Utworów)
+
+### Dodano
+- **Music Feature:**
+    - Nowy moduł `src/features/music/` z pełną logiką biblioteki utworów.
+    - Komponent `SongList` w formie tabeli (Play | Tytuł | Status | Ostatnia zmiana | Info).
+    - Komponent `CreateSongDialog` – samowystarczalny modal do tworzenia utworów z obsługą metadanych (BPM, Tonacja).
+    - Hook `useSongs` integrujący stan lokalny z API.
+- **UI & Components:**
+    - Dodano warianty `success`, `warning`, `neutral` do `AppBadge` dla obsługi statusów muzycznych.
+    - Dodano wymuszenie kursora `pointer` dla wszystkich przycisków (`AppActionButton`, `AppFormButton`, `Button`).
+- **Nawigacja:** Aktywowano sekcję "Muzyka" w Sidebarze.
+
+### Zmieniono
+- **Layout:** Przeniesiono filtry statusów oraz przycisk dodawania do sekcji akcji nagłówka (`AppPage`), optymalizując przestrzeń.
+- **UX:** Ujednolicono nazewnictwo ("utwór") oraz poprawiono polską kapitalizację w całym module.
+- **Standardy:** Dodano wytyczną "Self-contained Dialogs" do `GEMINI.md`.
+
+### Naprawiono
+- **Status Badge:** Naprawiono błąd `TypeError` przy nieznanych statusach poprzez dodanie mechanizmu fallback.
+- **Build Error:** Skorygowano błędy składniowe JSX w tabeli utworów.
+
 ## [2026-01-05] - Flow Akceptacji Zaproszeń & Theme Alignment
 
 ### Dodano

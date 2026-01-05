@@ -42,12 +42,12 @@ export const InviteMemberModal: React.FC = () => {
     <AppDialog
       open={isOpen}
       onOpenChange={setIsOpen}
-      title="Zaproś członków"
+      title="Wyślij zaproszenie"
       description="Udostępnij poniższy link, aby zaprosić nową osobę do zespołu."
       contentClassName="sm:max-w-[550px]"
       trigger={
         <AppActionButton>
-          <Plus className="mr-2 h-4 w-4" /> Zaproś Osobę
+          <Plus className="mr-2 h-4 w-4" /> Zaproś
         </AppActionButton>
       }
     >

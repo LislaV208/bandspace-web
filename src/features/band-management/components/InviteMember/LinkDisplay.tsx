@@ -57,7 +57,7 @@ export const LinkDisplay: React.FC<LinkDisplayProps> = ({
           <AppActionButton
             onClick={onCopy}
             className={cn(
-              "min-w-[120px] border border-slate-800 transition-all",
+              "min-w-30 border border-slate-800 transition-all",
               isCopied
                 ? "bg-green-500/10 border-green-500/50 text-green-400 hover:bg-green-500/20"
                 : "bg-slate-800 hover:bg-slate-700 text-white"
