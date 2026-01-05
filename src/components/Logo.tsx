@@ -1,28 +1,38 @@
 'use client';
 
 import React from 'react';
+import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from "@/lib/utils";
 
-interface LogoProps {
-  className?: string;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
-}
+const logoVariants = cva(
+  "font-black tracking-tight text-white select-none leading-none",
+  {
+    variants: {
+      size: {
+        sm: "text-lg",
+        md: "text-xl",
+        lg: "text-2xl",
+        xl: "text-3xl",
+        "2xl": "text-5xl",
+        "3xl": "text-6xl",
+        "4xl": "text-7xl",
+        "5xl": "text-8xl",
+      },
+    },
+    defaultVariants: {
+      size: "md",
+    },
+  }
+);
 
-export const Logo: React.FC<LogoProps> = ({ className, size = 'md' }) => {
-  const sizeClasses = {
-    sm: 'text-lg',
-    md: 'text-xl',
-    lg: 'text-2xl',
-    xl: 'text-3xl',
-  };
+interface LogoProps 
+  extends React.HTMLAttributes<HTMLDivElement>, 
+    VariantProps<typeof logoVariants> {}
 
+export const Logo: React.FC<LogoProps> = ({ className, size, ...props }) => {
   return (
-    <h1 className={cn(
-      "font-black tracking-tight text-white",
-      sizeClasses[size],
-      className
-    )}>
+    <div className={cn(logoVariants({ size, className }))} {...props}>
       Band<span className="text-brand-500">Space</span>
-    </h1>
+    </div>
   );
 };

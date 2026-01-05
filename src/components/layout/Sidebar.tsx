@@ -1,21 +1,10 @@
-'use client';
+"use client";
 
 import { Logo } from "@/components/Logo";
 import { useAuth } from "@/context/AuthContext";
 import { WorkspaceSwitcher } from "@/features/workspace/components/WorkspaceSwitcher";
 import { clsx } from "clsx";
-import {
-  Calendar,
-  DollarSign,
-  Folder,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  Music,
-  Settings,
-  Users,
-  X,
-} from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, Users, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useRef, useState } from "react";
@@ -35,11 +24,11 @@ export const Sidebar: React.FC = () => {
 
   const menuItems = [
     { href: "/", label: "Pulpit", icon: <LayoutDashboard size={20} /> },
-    { href: "/calendar", label: "Kalendarz", icon: <Calendar size={20} /> },
-    { href: "/music", label: "Muzyka", icon: <Music size={20} /> },
+    // { href: "/calendar", label: "Kalendarz", icon: <Calendar size={20} /> },
+    // { href: "/music", label: "Muzyka", icon: <Music size={20} /> },
     { href: "/band-management", label: "Zespół", icon: <Users size={20} /> },
-    { href: "/files", label: "Pliki", icon: <Folder size={20} /> },
-    { href: "/finance", label: "Finanse", icon: <DollarSign size={20} /> },
+    // { href: "/files", label: "Pliki", icon: <Folder size={20} /> },
+    // { href: "/finance", label: "Finanse", icon: <DollarSign size={20} /> },
   ];
 
   const getInitials = (name: string) =>
@@ -113,12 +102,18 @@ export const Sidebar: React.FC = () => {
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={clsx(
                       "w-full flex items-center gap-4 px-4 py-3 rounded-r-lg transition-all duration-200 group text-sm font-medium border-l-2",
-                      isActive 
-                        ? "bg-white/5 border-brand-400 text-white" 
+                      isActive
+                        ? "bg-white/5 border-brand-400 text-white"
                         : "text-slate-400 hover:text-white hover:bg-white/5 border-transparent"
                     )}
                   >
-                    <span className={clsx(isActive ? "text-brand-400" : "text-slate-500 group-hover:text-slate-300")}>
+                    <span
+                      className={clsx(
+                        isActive
+                          ? "text-brand-400"
+                          : "text-slate-500 group-hover:text-slate-300"
+                      )}
+                    >
                       {item.icon}
                     </span>
                     {item.label}
@@ -132,7 +127,7 @@ export const Sidebar: React.FC = () => {
             {/* Bottom Actions */}
 
             <div className="pt-2 pb-4 space-y-1">
-              <Link
+              {/* <Link
                 href="/settings"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-all duration-200 group text-sm font-medium"
@@ -141,7 +136,7 @@ export const Sidebar: React.FC = () => {
                   <Settings size={20} />
                 </span>
                 Ustawienia
-              </Link>
+              </Link> */}
 
               <button
                 onClick={() => {

@@ -7,7 +7,13 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // 1. Public routes (no auth needed)
-  if (pathname === '/login' || pathname.startsWith('/api') || pathname.startsWith('/_next') || pathname.includes('.')) {
+  if (
+    pathname === '/login' || 
+    pathname.startsWith('/invite') || 
+    pathname.startsWith('/api') || 
+    pathname.startsWith('/_next') || 
+    pathname.includes('.')
+  ) {
     // If user is logged in and tries to go to login, redirect to dashboard
     if (pathname === '/login' && session) {
       return NextResponse.redirect(new URL('/', request.url));

@@ -24,7 +24,7 @@ export const AppPage: React.FC<AppPageProps> = ({
   error,
 }) => {
   return (
-    <div className={cn("relative h-full max-w-5xl mx-auto px-2", className)}>
+    <div className={cn("relative h-full", className)}>
       {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between items-end md:items-center gap-4 mb-8">
         <div>

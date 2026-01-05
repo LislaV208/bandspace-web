@@ -36,7 +36,7 @@ export const useInviteMember = (): UseInviteMemberResult => {
       setUsedCount(invitation.usedCount);
     } catch (err: any) {
       console.error('Failed to generate invitation:', err);
-      setError('Nie udało się wygenerować linku zaproszeniowego.');
+      setError(err.message || 'Nie udało się wygenerować linku zaproszeniowego.');
     } finally {
       setIsLoading(false);
     }

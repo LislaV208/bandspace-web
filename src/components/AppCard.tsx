@@ -15,7 +15,7 @@ interface AppCardHeaderProps {
 
 export const AppCard: React.FC<AppCardProps> = ({ children, className }) => {
   return (
-    <div className={cn("bg-[#0B1120] border border-slate-800 rounded-xl overflow-hidden shadow-xl shadow-black/20", className)}>
+    <div className={cn("bg-card text-card-foreground border border-border rounded-xl overflow-hidden shadow-xl shadow-black/20", className)}>
       {children}
     </div>
   );
@@ -28,13 +28,13 @@ export const AppCardHeader: React.FC<AppCardHeaderProps> = ({
   actions
 }) => {
   return (
-    <div className={cn("p-6 border-b border-slate-800/50 flex items-center justify-between", className)}>
+    <div className={cn("p-6 border-b border-border/50 flex items-center justify-between", className)}>
       <div>
-        <h3 className="text-lg font-bold text-white leading-none">
+        <h3 className="text-lg font-bold text-foreground leading-none">
           {title}
         </h3>
         {description && (
-          <p className="text-xs text-slate-500 mt-1.5">
+          <p className="text-xs text-muted-foreground mt-1.5">
             {description}
           </p>
         )}

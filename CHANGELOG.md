@@ -2,6 +2,30 @@
 
 Wszystkie istotne zmiany w projekcie będą dokumentowane w tym pliku.
 
+## [2026-01-05] - Flow Akceptacji Zaproszeń & Theme Alignment
+
+### Dodano
+- **Invitations Feature (Consumer Side):**
+    - Nowa publiczna trasa `/invite/[token]` dla odbiorców zaproszeń.
+    - Dedykowany kontener `Invitations` z logiką logowania i dołączania.
+    - Inteligentne wykrywanie istniejącego członkostwa ("Jesteś już członkiem" zamiast "Zaakceptuj").
+    - Wyświetlanie profilu aktualnie zalogowanego użytkownika (avatar, e-mail) w stylu spójnym z Sidebarami.
+- **Design System & Motyw:**
+    - Pełna migracja `AppCard` na klasy semantyczne (`bg-card`).
+    - Wymuszenie trybu ciemnego (`dark`) w `RootLayout` dla zachowania spójności.
+    - Zsynchronizowano kolory tła w całej aplikacji (użycie `bg-background` zamiast zahardkodowanych wartości HEX).
+
+### Zmieniono
+- **UX & Transitions:**
+    - Zunifikowano stany ładowania – użycie głównego loadera strony podczas procesów autentykacji i akceptacji zaproszenia (płynne fade-out/fade-in).
+    - Refaktoryzacja komponentu `Logo` z użyciem `cva` dla lepszego zarządzania wariantami wielkości.
+- **Uprawnienia:** Przycisk zapraszania osób w `BandManagement` jest teraz widoczny wyłącznie dla użytkowników z rolą `ADMIN`.
+- **Obsługa Błędów:** Poprawiono wyświetlanie komunikatów o błędach w procesie zaproszeń (teraz wyświetlane są dokładne powody z backendu).
+
+### Naprawiono
+- **Layout Shift:** Wyeliminowano skoki interfejsu podczas ładowania danych zaproszenia poprzez stabilizację minimalnej wysokości kontenera.
+- **Theme Inconsistency:** Naprawiono błąd białego tła na publicznych stronach poprzez globalne przypisanie klasy `dark` w głównym layoucie.
+
 ## [2026-01-04] - Band Management & UI Standardization
 
 ### Dodano

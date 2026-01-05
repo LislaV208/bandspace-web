@@ -25,8 +25,8 @@ export default async function RootLayout({
   const lastBandId = cookieStore.get('lastBandId')?.value;
 
   return (
-    <html lang="pl" suppressHydrationWarning>
-      <body className={`${inter.variable} antialiased min-h-screen bg-[#020617]`}>
+    <html lang="pl" suppressHydrationWarning className="dark">
+      <body className={`${inter.variable} antialiased min-h-screen bg-background text-foreground`}>
         <Providers initialUser={user} initialBandId={lastBandId}>
           {children}
         </Providers>

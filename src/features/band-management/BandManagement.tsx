@@ -8,8 +8,10 @@ import { useBandDetails } from "./hooks/useBandDetails";
 import { InviteMemberModal } from "./components/InviteMemberModal";
 
 export function BandManagement() {
-  const { currentBand } = useBand();
+  const { currentBand, currentMember } = useBand();
   const { details, isLoading, error } = useBandDetails(currentBand?.id);
+
+  const isAdmin = currentMember?.role === "ADMIN";
 
   return (
     <AppPage
@@ -17,7 +19,7 @@ export function BandManagement() {
       icon={<Users />}
       isLoading={isLoading}
       error={error}
-      actions={<InviteMemberModal />}
+      actions={isAdmin ? <InviteMemberModal /> : undefined}
     >
       <MembersList members={details?.members || []} />
     </AppPage>
