@@ -1,9 +1,15 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { useBand } from "@/context/BandContext";
-import { getSongs, createSong } from "../api/songs.api";
-import { Song, CreateSongData } from "../types";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+import { createSong, getSongs } from "../api/songs.api";
+import { CreateSongData, Song } from "../types";
 
 interface SongsContextType {
   songs: Song[];
@@ -16,10 +22,12 @@ interface SongsContextType {
 
 const SongsContext = createContext<SongsContextType | undefined>(undefined);
 
-export const SongsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const SongsProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
   const { currentBand } = useBand();
   const [songs, setSongs] = useState<Song[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(!!currentBand?.id);
   const [error, setError] = useState<string | null>(null);
 
   const fetchSongs = useCallback(async () => {
@@ -61,7 +69,16 @@ export const SongsProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   return (
-    <SongsContext.Provider value={{ songs, isLoading, error, getSongById, refreshSongs: fetchSongs, addSong }}>
+    <SongsContext.Provider
+      value={{
+        songs,
+        isLoading,
+        error,
+        getSongById,
+        refreshSongs: fetchSongs,
+        addSong,
+      }}
+    >
       {children}
     </SongsContext.Provider>
   );

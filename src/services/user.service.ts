@@ -2,7 +2,6 @@ import { api } from "@/lib/api-client";
 import { User } from "@/types/user";
 
 export const getUserProfile = async (): Promise<User> => {
-  console.trace("getUserProfile");
   return api.get<User>("/users/me");
 };
 

@@ -3,9 +3,9 @@
 import { AppPage } from "@/components/layout/AppPage";
 import { useBand } from "@/context/BandContext";
 import { Users } from "lucide-react";
+import { InviteMemberModal } from "./components/InviteMemberModal";
 import { MembersList } from "./components/MembersList";
 import { useBandDetails } from "./hooks/useBandDetails";
-import { InviteMemberModal } from "./components/InviteMemberModal";
 
 export function BandManagement() {
   const { currentBand, currentMember } = useBand();
