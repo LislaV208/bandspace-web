@@ -1,27 +1,49 @@
-import { useState, useEffect, useCallback } from "react";
-import { SongVersion } from "../types";
+import { useCallback, useEffect, useState } from "react";
 import { getSongVersions } from "../api/songs.api";
+import { SongVersion } from "../types";
 
 export const useSongVersions = (bandId: string | undefined, songId: string) => {
   const [versions, setVersions] = useState<SongVersion[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const fetchVersions = useCallback(async () => {
+  useEffect(() => {
+    if (!bandId) return;
+
+    const fetchVersions = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+
+        const data = await getSongVersions(bandId, songId);
+        setVersions(data);
+      } catch (err) {
+        const error = err as Error;
+        console.error(error);
+        setError(error.message || "Nie udało się pobrać wersji utworu.");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchVersions();
+  }, [bandId, songId]);
+
+  const refreshVersions = useCallback(async () => {
     if (!bandId) return;
     try {
       setIsLoading(true);
+      setError(null);
       const data = await getSongVersions(bandId, songId);
       setVersions(data);
-    } catch (error) {
-      console.error("Failed to fetch versions", error);
+    } catch (err) {
+      const error = err as Error;
+      console.error(error);
+      setError(error.message || "Nie udało się pobrać wersji utworu.");
     } finally {
       setIsLoading(false);
     }
   }, [bandId, songId]);
 
-  useEffect(() => {
-    fetchVersions();
-  }, [fetchVersions]);
-
-  return { versions, isLoading, refreshVersions: fetchVersions };
+  return { versions, isLoading, error, refreshVersions };
 };

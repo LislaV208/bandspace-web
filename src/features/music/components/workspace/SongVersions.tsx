@@ -1,5 +1,6 @@
 "use client";
 
+import { AppLoadingContent } from "@/components/AppLoadingContent";
 import { useBand } from "@/context/BandContext";
 import { cn } from "@/lib/utils";
 import { Clock, Play } from "lucide-react";
@@ -15,14 +16,14 @@ interface SongVersionsProps {
 
 export const SongVersions: React.FC<SongVersionsProps> = ({ song }) => {
   const { currentBand } = useBand();
-  const { versions, isLoading, refreshVersions } = useSongVersions(
+  const { versions, isLoading, error, refreshVersions } = useSongVersions(
     currentBand?.id,
     song.id
   );
   const { playTrack, currentTrack, isPlaying } = useMusicPlayer();
 
   return (
-    <div className="lg:col-span-2 bg-slate-900/50 border border-slate-800 rounded-xl flex flex-col overflow-hidden h-full min-h-[400px]">
+    <div className="lg:col-span-2 bg-slate-900/50 border border-slate-800 rounded-xl flex flex-col overflow-hidden h-full min-h-100">
       <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/80">
         <h2 className="font-bold text-white flex items-center gap-2 text-sm uppercase tracking-wider">
           Historia wersji
@@ -31,11 +32,7 @@ export const SongVersions: React.FC<SongVersionsProps> = ({ song }) => {
       </div>
 
       <div className="flex-1 overflow-auto relative">
-        {isLoading && versions.length === 0 ? (
-          <div className="absolute inset-0 flex items-center justify-center text-slate-500">
-            Ładowanie wersji...
-          </div>
-        ) : (
+        <AppLoadingContent isLoading={isLoading} error={error}>
           <table className="w-full text-left border-collapse">
             <thead className="text-[10px] uppercase text-slate-500 font-bold bg-slate-950/30 sticky top-0 backdrop-blur-sm z-10">
               <tr>
@@ -119,7 +116,7 @@ export const SongVersions: React.FC<SongVersionsProps> = ({ song }) => {
                   </tr>
                 );
               })}
-              {versions.length === 0 && !isLoading && (
+              {versions.length === 0 && (
                 <tr>
                   <td
                     colSpan={4}
@@ -132,7 +129,7 @@ export const SongVersions: React.FC<SongVersionsProps> = ({ song }) => {
               )}
             </tbody>
           </table>
-        )}
+        </AppLoadingContent>
       </div>
     </div>
   );

@@ -40,3 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 \n# Firebase Admin\nfirebase-service-account.json
+
+.gemini-clipboard

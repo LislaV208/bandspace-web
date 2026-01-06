@@ -21,7 +21,6 @@ export const SongWorkspace: React.FC<SongWorkspaceProps> = ({ songId }) => {
     songId
   );
 
-  // Używamy AppPage do obsługi ładowania i struktury strony
   return (
     <AppPage
       title={

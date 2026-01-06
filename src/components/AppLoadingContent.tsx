@@ -1,7 +1,7 @@
-import React from "react";
 import { cn } from "@/lib/utils";
-import { AppLoader } from "./AppLoader";
+import React from "react";
 import { AppErrorMessage } from "./AppErrorMessage";
+import { AppLoader } from "./AppLoader";
 
 interface AppLoadingContentProps {
   isLoading: boolean;
@@ -22,16 +22,10 @@ export const AppLoadingContent: React.FC<AppLoadingContentProps> = ({
   duration = 300,
   curve = "ease-in-out",
 }) => {
-  // Common content wrapper to handle both error and children
-  const Content = () => {
-    if (error) {
-      return <AppErrorMessage message={error} className="m-4" />;
-    }
-    return <>{children}</>;
-  };
-
   return (
-    <div className={cn("relative", (isLoading || error) ? minHeight : "", className)}>
+    <div
+      className={cn("relative", isLoading || error ? minHeight : "", className)}
+    >
       {/* WARSTWA 1: LOADER */}
       <div
         style={{ transitionDuration: `${duration}ms` }}
@@ -53,7 +47,7 @@ export const AppLoadingContent: React.FC<AppLoadingContentProps> = ({
           isLoading ? "opacity-0" : "opacity-100"
         )}
       >
-        <Content />
+        {error ? <AppErrorMessage message={error} /> : children}
       </div>
     </div>
   );
