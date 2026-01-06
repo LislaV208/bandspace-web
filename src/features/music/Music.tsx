@@ -5,7 +5,7 @@ import { AppPage } from "@/components/layout/AppPage";
 import { cn } from "@/lib/utils";
 import { Music as MusicIcon, Plus } from "lucide-react";
 import React, { useState } from "react";
-import { CreateSongDialog } from "./components/CreateSongDialog";
+import { SongDialog } from "./components/SongDialog";
 import { SongList } from "./components/SongList";
 import { useSongsContext } from "./context/SongsContext";
 import { SongStatus } from "./types";
@@ -53,7 +53,7 @@ export const Music: React.FC = () => {
         ))}
       </div>
 
-      <CreateSongDialog
+      <SongDialog
         trigger={
           <AppActionButton>
             <Plus size={18} />

@@ -2,6 +2,23 @@
 
 Wszystkie istotne zmiany w projekcie będą dokumentowane w tym pliku.
 
+## [2026-01-06] - Moduł Muzyka (Edycja i Usuwanie Utworów)
+
+### Dodano
+- **Song Management:**
+    - Dodano możliwość edycji istniejących utworów (zmiana tytułu, statusu, BPM, tonacji).
+    - Dodano funkcję usuwania utworów z dialogiem potwierdzenia.
+- **Generic UI Components:**
+    - `EditButton`, `DeleteButton`: Generyczne komponenty przycisków akcji z ujednoliconym stylem.
+    - `DeleteItemDialog`: Generyczny dialog potwierdzenia usunięcia z obsługą stanu `isLoading` i komunikatów.
+    - `SongDialog`: Uniwersalny komponent dialogowy obsługujący zarówno tworzenie ("Nowy utwór"), jak i edycję ("Edytuj utwór") z pre-populacją danych.
+
+### Zmieniono
+- **Refaktoryzacja:**
+    - Zastąpiono `CreateSongDialog` nowym komponentem `SongDialog` w widoku głównym Muzyki.
+    - Zaktualizowano `SongHeaderTitle` o obsługę przekazywanego z zewnątrz `editAction` oraz integrację z nowym `DeleteButton`.
+    - Zaktualizowano `useSongWorkspace` o funkcję `updateSongAction` oraz usunięcie natywnych alertów `window.confirm` na rzecz dialogów UI.
+
 ## [2026-01-05] - Moduł Muzyka (Workspace & Wersjonowanie)
 
 ### Dodano

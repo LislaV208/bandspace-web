@@ -1,10 +1,12 @@
 "use client";
 
 import { AppActionButton } from "@/components/AppActionButton";
+import { EditButton } from "@/components/EditButton";
 import { AppPage } from "@/components/layout/AppPage";
 import { useBand } from "@/context/BandContext";
 import React from "react";
 import { useSongWorkspace } from "../hooks/useSongWorkspace";
+import { SongDialog } from "./SongDialog";
 import { SongComments } from "./workspace/SongComments";
 import { SongHeaderMeta } from "./workspace/SongHeaderMeta";
 import { SongHeaderTitle } from "./workspace/SongHeaderTitle";
@@ -16,16 +18,27 @@ interface SongWorkspaceProps {
 
 export const SongWorkspace: React.FC<SongWorkspaceProps> = ({ songId }) => {
   const { currentBand } = useBand();
-  const { song, isLoading, deleteSongAction } = useSongWorkspace(
-    currentBand?.id,
-    songId
-  );
+  const { song, isLoading, deleteSongAction, updateSongAction } =
+    useSongWorkspace(currentBand?.id, songId);
 
   return (
     <AppPage
       title={
         song ? (
-          <SongHeaderTitle song={song} onDelete={deleteSongAction} />
+          <SongHeaderTitle
+            song={song}
+            onDelete={deleteSongAction}
+            editAction={
+              <SongDialog
+                initialData={song}
+                onSubmit={updateSongAction}
+                title="Edytuj utwór"
+                description="Zmień dane utworu."
+                submitLabel="Zapisz zmiany"
+                trigger={<EditButton title="Edytuj utwór" />}
+              />
+            }
+          />
         ) : null
       }
       meta={song ? <SongHeaderMeta song={song} /> : null}

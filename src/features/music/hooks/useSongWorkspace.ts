@@ -2,13 +2,14 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { getSong } from "../api/songs.api";
 import { useSongsContext } from "../context/SongsContext";
-import { Song } from "../types";
+import { Song, UpdateSongData } from "../types";
 
 interface UseSongWorkspaceResult {
   song: Song | null;
   isLoading: boolean;
   error: string | null;
   deleteSongAction: () => Promise<void>;
+  updateSongAction: (data: UpdateSongData) => Promise<void>;
 }
 
 export const useSongWorkspace = (
@@ -16,7 +17,7 @@ export const useSongWorkspace = (
   songId: string
 ): UseSongWorkspaceResult => {
   const router = useRouter();
-  const { getSongById, removeSong } = useSongsContext();
+  const { getSongById, removeSong, editSong } = useSongsContext();
 
   // Use context data only for initialization to provide "instant" feel if available
   // We DO NOT sync with context updates to avoid render loops caused by unstable context references
@@ -51,14 +52,22 @@ export const useSongWorkspace = (
   }, [fetchSong]);
 
   const deleteSongAction = async () => {
-    if (!confirm("Czy na pewno chcesz usunąć ten utwór?")) return;
-
     try {
       await removeSong(songId);
       router.push("/music");
     } catch (err) {
       console.error(err);
-      alert("Wystąpił błąd podczas usuwania.");
+      throw err; // Re-throw to let the UI (DeleteButton) handle/log the error if needed
+    }
+  };
+
+  const updateSongAction = async (data: UpdateSongData) => {
+    try {
+      const updated = await editSong(songId, data);
+      setSong(updated);
+    } catch (err) {
+      console.error(err);
+      throw err;
     }
   };
 
@@ -67,5 +76,6 @@ export const useSongWorkspace = (
     isLoading,
     error,
     deleteSongAction,
+    updateSongAction,
   };
 };

@@ -3,46 +3,71 @@
 import { AppDialog } from "@/components/AppDialog";
 import { AppFormButton } from "@/components/AppFormButton";
 import { FormInput } from "@/components/FormInput";
-import React, { useState } from "react";
-import { SongStatus } from "../types";
+import React, { useEffect, useState } from "react";
+import { Song, SongStatus } from "../types";
 
-interface CreateSongDialogProps {
-  trigger: React.ReactNode;
+interface SongDialogProps {
+  trigger?: React.ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  initialData?: Song;
   onSubmit: (data: {
     title: string;
     status: SongStatus;
     bpm?: number;
     key?: string;
   }) => Promise<void>;
+  title?: string;
+  description?: string;
+  submitLabel?: string;
 }
 
-export const CreateSongDialog: React.FC<CreateSongDialogProps> = ({
+export const SongDialog: React.FC<SongDialogProps> = ({
   trigger,
+  open,
+  onOpenChange,
+  initialData,
   onSubmit,
+  title = "Nowy utwór",
+  description = "Podaj dane nowego utworu, aby rozpocząć nad nim pracę.",
+  submitLabel = "Stwórz utwór",
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [title, setTitle] = useState("");
-  const [status, setStatus] = useState<SongStatus>("IN_PROGRESS");
-  const [bpm, setBpm] = useState("");
-  const [key, setKey] = useState("");
+  // Internal state for uncontrolled mode if onOpenChange is not provided
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isControlled = open !== undefined && onOpenChange !== undefined;
+  const isOpen = isControlled ? open : internalOpen;
+  const setIsOpen = isControlled ? onOpenChange : setInternalOpen;
+
+  const [songTitle, setSongTitle] = useState(initialData?.title || "");
+  const [status, setStatus] = useState<SongStatus>(
+    initialData?.status || "IN_PROGRESS"
+  );
+  const [bpm, setBpm] = useState(initialData?.bpm?.toString() || "");
+  const [key, setKey] = useState(initialData?.key || "");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Reset form when dialog opens or initialData changes
+  useEffect(() => {
+    if (isOpen) {
+      setSongTitle(initialData?.title || "");
+      setStatus(initialData?.status || "IN_PROGRESS");
+      setBpm(initialData?.bpm?.toString() || "");
+      setKey(initialData?.key || "");
+    }
+  }, [isOpen, initialData]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim()) return;
+    if (!songTitle.trim()) return;
 
     try {
       setIsSubmitting(true);
       await onSubmit({
-        title,
+        title: songTitle,
         status,
         bpm: bpm ? parseInt(bpm) : undefined,
         key: key || undefined,
       });
-      setTitle("");
-      setBpm("");
-      setKey("");
-      setStatus("IN_PROGRESS");
       setIsOpen(false);
     } catch (error) {
       console.error(error);
@@ -53,8 +78,8 @@ export const CreateSongDialog: React.FC<CreateSongDialogProps> = ({
 
   return (
     <AppDialog
-      title="Nowy utwór"
-      description="Podaj dane nowego utworu, aby rozpocząć nad nim pracę."
+      title={title}
+      description={description}
       trigger={trigger}
       open={isOpen}
       onOpenChange={setIsOpen}
@@ -63,8 +88,8 @@ export const CreateSongDialog: React.FC<CreateSongDialogProps> = ({
         <FormInput
           label="Tytuł utworu"
           placeholder="Wpisz tytuł utworu..."
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          value={songTitle}
+          onChange={(e) => setSongTitle(e.target.value)}
           autoFocus
           required
         />
@@ -111,8 +136,8 @@ export const CreateSongDialog: React.FC<CreateSongDialogProps> = ({
           </div>
         </div>
 
-        <AppFormButton isLoading={isSubmitting} disabled={!title.trim()}>
-          Stwórz utwór
+        <AppFormButton isLoading={isSubmitting} disabled={!songTitle.trim()}>
+          {submitLabel}
         </AppFormButton>
       </form>
     </AppDialog>
